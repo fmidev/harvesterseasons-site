@@ -689,7 +689,7 @@ var perturbations = 50;
 // }
 var SWensemblelist = ["SWI2-0TO1:ECXSF:5123:1:0:1:0"];
 // var SWensemblelist_ecxens = ["SWI2-0TO1:ECXENS:5072:1:0:1:0"];
-var SWensemblelist_ecxens = [];
+var SWensemblelist_ecxens = ["SWI2-0TO1:ECXENS:5086:1:0:3:1"];
 
 var TGKensemblelist = ["K2C{TSOIL-K:ECBSF:::7:1:0}"];
 var TGKensemblelist_ecens = ["K2C{TSOIL-K:ECENS::::1:0}"];
