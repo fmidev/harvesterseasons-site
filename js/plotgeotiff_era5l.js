@@ -123,10 +123,10 @@ function plotgeotiff_scaling() {
     $.getJSON(dataUrl3, function (data2) {
 
         // Scale seasonal snow forecast using SMARTOBS observations
-        let SHensemble3ensover = "DIFF{HSNOW-M:ECBSF::1:0:1:0;" + data2[0][SHensemble2list[0]] + "}";
+        let SHensemble3ensover = "DIFF{HSNOW-M:ECBSF:5096:1:0:1:0;" + data2[0][SHensemble2list[0]] + "}";
         let SHensemble3ensover_ecens = "DIFF{HSNOW-M:ECENS::1:0:1:0;" + data2[0][SHensemble2list_ecens[0]] + "}";
         for (i = 1; i <= perturbations; i = i + 1) {
-            SHensemble3ensover += ";DIFF{HSNOW-M:ECBSF::1:0:3:" + i + ";" + data2[0][SHensemble2list[i]] + "}";
+            SHensemble3ensover += ";DIFF{HSNOW-M:ECBSF:5096:1:0:3:" + i + ";" + data2[0][SHensemble2list[i]] + "}";
             SHensemble3ensover_ecens += ";DIFF{HSNOW-M:ECENS::1:0:3:" + i + ";" + data2[0][SHensemble2list_ecens[i]] + "}";
         }
 

@@ -705,21 +705,21 @@ for (i = 1; i <= perturbations; i = i + 1) {
 }
 
 
-var SHensemblelist = ["HSNOW-M:ECBSF::1:0:1:0"];
+var SHensemblelist = ["HSNOW-M:ECBSF:5096:1:0:1:0"];
 var SHensemblelist_ecens = ["HSNOW-M:ECENS::1:0:1:0"];
 
-var SHensemble2 = "DIFF{HSNOW-M:ECBSF::1:0:1:0;HSNOW-M:SMARTOBS:13:4}";
-var SHensemble2list = ["DIFF{HSNOW-M:ECBSF::1:0:1:0;HSNOW-M:SMARTOBS:13:4}"];
+var SHensemble2 = "DIFF{HSNOW-M:ECBSF:5096:1:0:1:0;HSNOW-M:SMARTOBS:13:4}";
+var SHensemble2list = ["DIFF{HSNOW-M:ECBSF:5096:1:0:1:0;HSNOW-M:SMARTOBS:13:4}"];
 
 var SHensemble2_ecens = "DIFF{HSNOW-M:ECENS::1:0:1:0;HSNOW-M:SMARTOBS:13:4}";
 var SHensemble2list_ecens = ["DIFF{HSNOW-M:ECENS::1:0:1:0;HSNOW-M:SMARTOBS:13:4}"];
 
 for (i = 1; i <= perturbations; i = i + 1) {
-    SHensemblelist[i] = "HSNOW-M:ECBSF::1:0:3:" + i ;
+    SHensemblelist[i] = "HSNOW-M:ECBSF:5096:1:0:3:" + i ;
     SHensemblelist_ecens[i] = "HSNOW-M:ECENS::1:0:3:" + i ;  
 
-    SHensemble2 += ",DIFF{HSNOW-M:ECBSF::1:0:3:" + i + ";HSNOW-M:SMARTOBS:13:4}";
-    SHensemble2list[i] = "DIFF{HSNOW-M:ECBSF::1:0:3:" + i + ";HSNOW-M:SMARTOBS:13:4}";
+    SHensemble2 += ",DIFF{HSNOW-M:ECBSF:5096:1:0:3:" + i + ";HSNOW-M:SMARTOBS:13:4}";
+    SHensemble2list[i] = "DIFF{HSNOW-M:ECBSF:5096:1:0:3:" + i + ";HSNOW-M:SMARTOBS:13:4}";
 
     SHensemble2_ecens += ",DIFF{HSNOW-M:ECENS::1:0:3:" + i + ";HSNOW-M:SMARTOBS:13:4}";
     SHensemble2list_ecens[i] = "DIFF{HSNOW-M:ECENS::1:0:3:" + i + ";HSNOW-M:SMARTOBS:13:4}";
@@ -2266,14 +2266,14 @@ var dyGraphSTOptions = {
 }
 
 // var SHensemble = "";
-var SHensemble = "HSNOW-M:ECBSF::1:0:1:0";
+var SHensemble = "HSNOW-M:ECBSF:5096:1:0:1:0";
 var SHensemble_ecens = "HSNOW-M:ECENS::1:0:1:0";
 var label = ["date", "SH-0"];
 var labelstxt = {'SH-0': { fillGraph: false }};
 for (i = 1; i <= perturbations; i = i + 1) {
     label[i+1] = 'SH-' + i ;
     labelstxt[label[i+1]]= { fillGraph: false };
-    SHensemble += ",HSNOW-M:ECBSF::1:0:3:" + i ;
+    SHensemble += ",HSNOW-M:ECBSF:5096:1:0:3:" + i ;
     SHensemble_ecens += ",HSNOW-M:ECENS::1:0:3:" + i;
 }
 label[perturbations+2] = 'SH-FMI';
