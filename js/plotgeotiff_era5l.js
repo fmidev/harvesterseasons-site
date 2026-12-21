@@ -12,7 +12,7 @@ function plotgeotiff() {
             lon = map.getCenter().lng;
         }
         latlonPoint = latlon.replace(" ", "").substring(7, latlon.length - 2);
-        
+
         if (typeof geotiffSmartobsDate == 'undefined') {
 
             // // Find the latest SMARTOBS values
@@ -133,92 +133,100 @@ function plotgeotiff_scaling() {
         let param_ecbsf_hsnow_ensemble = "ensover{0.4;0.9;" + SHensemble3ensover + "}";
         let param_ecens_hsnow_ensemble = "ensover{0.4;0.9;" + SHensemble3ensover_ecens + "}";
 
-        let dataUrl2 = "https://desm.harvesterseasons.com/timeseries?latlon=" + latlonPoint + "&param=" + param_utctime + "," + param_ecxsf_swi2 + "," + param_ecxens_swi2 + "," + param_ecbsf_tsoil + "," + param_ecens_tsoil + "," + param_ecbsf_hsnow_ensemble + "," + param_ecens_hsnow_ensemble + "," + param_swi_swi2 + "," + param_smartobs_hsnow + "&starttime=" + dataYear + dataMonth + dataDay + "T000000Z&timesteps=1&format=json";
+        // let dataUrl2 = "https://desm.harvesterseasons.com/timeseries?latlon=" + latlonPoint + "&param=" + param_utctime + "," + param_ecxsf_swi2 + "," + param_ecxens_swi2 + "," + param_ecbsf_tsoil + "," + param_ecens_tsoil + "," + param_ecbsf_hsnow_ensemble + "," + param_ecens_hsnow_ensemble + "," + param_swi_swi2 + "," + param_smartobs_hsnow + "&starttime=" + dataYear + dataMonth + dataDay + "T000000Z&timesteps=1&format=json";
+
+        let dataUrl2 = "https://desm.harvesterseasons.com/timeseries?latlon=" + latlonPoint + "&param=" + param_utctime + "," + param_ecxsf_swi2 + "," + param_ecbsf_tsoil + "," + param_ecens_tsoil + "," + param_ecbsf_hsnow_ensemble + "," + param_ecens_hsnow_ensemble + "," + param_swi_swi2 + "," + param_smartobs_hsnow + "&starttime=" + dataYear + dataMonth + dataDay + "T000000Z&timesteps=1&format=json";
+
+        let dataUrlecxens = "https://sm.cryo-scope.eu/timeseries?latlon=" + latlonPoint + "&param=" + param_utctime + "," + param_ecxens_swi2 + "&starttime=" + dataYear + dataMonth + dataDay + "T000000Z&timesteps=1&format=json";
 
         $.getJSON(dataUrl2, function (data) {
 
-            // Use SWI2:SWI when available            
-            if (data[0][param_swi_swi2] !== null) {
-                idxSummer = data[0][param_swi_swi2];
-            // Use SWI2:ECXENS when available            
-            } else if (data[0][param_ecxens_swi2] !== null) {
-                idxSummer = data[0][param_ecxens_swi2];
-            } else {
-                idxSummer = data[0][param_ecxsf_swi2];
-                // idxSummer = summer1;
-            }
-
-            // // Use SMARTOBS (param_smartobs_hsnow) and ECENS
-            if (data[0][param_smartobs_hsnow] !== null) {
-                idxWinter = Math.max(data[0][param_ecens_tsoil], data[0][param_smartobs_hsnow]);
-            } else if (data[0][param_ecens_hsnow_ensemble] !== null) {
-                idxWinter = Math.max(data[0][param_ecens_tsoil], data[0][param_ecens_hsnow_ensemble]);
-            } else {
-                idxWinter = Math.max(data[0][param_ecbsf_tsoil], data[0][param_ecbsf_hsnow_ensemble]);
-            }
+            $.getJSON(dataUrlecxens, function (dataecxens) {
 
 
-            if (idxWinter == 2) { idx2 = 3 }
-            else if (idxSummer == 2) { idx2 = 2 }
-            else if (idxSummer == 0 && idxWinter == 0) { idx2 = 0 }
-            else { idx2 = 1 }
+                // Use SWI2:SWI when available            
+                if (data[0][param_swi_swi2] !== null) {
+                    idxSummer = data[0][param_swi_swi2];
+                    // Use SWI2:ECXENS when available            
+                } else if (dataecxens[0][param_ecxens_swi2] !== null) {
+                    idxSummer = dataecxens[0][param_ecxens_swi2];
+                } else {
+                    idxSummer = data[0][param_ecxsf_swi2];
+                    // idxSummer = summer1;
+                }
+
+                // // Use SMARTOBS (param_smartobs_hsnow) and ECENS
+                if (data[0][param_smartobs_hsnow] !== null) {
+                    idxWinter = Math.max(data[0][param_ecens_tsoil], data[0][param_smartobs_hsnow]);
+                } else if (data[0][param_ecens_hsnow_ensemble] !== null) {
+                    idxWinter = Math.max(data[0][param_ecens_tsoil], data[0][param_ecens_hsnow_ensemble]);
+                } else {
+                    idxWinter = Math.max(data[0][param_ecbsf_tsoil], data[0][param_ecbsf_hsnow_ensemble]);
+                }
 
 
-            // console.debug(idxSummer, idxWinter)
+                if (idxWinter == 2) { idx2 = 3 }
+                else if (idxSummer == 2) { idx2 = 2 }
+                else if (idxSummer == 0 && idxWinter == 0) { idx2 = 0 }
+                else { idx2 = 1 }
 
-            //console.debug(idx)
-            //console.debug(idx2)
-            //console.debug(harvDynamicState)
 
-            //console.debug(latlon)
-            //console.debug(idx2)
+                // console.debug(idxSummer, idxWinter)
 
-            /*
-            Logic:
-            talvi 2, kesä 2 -> talvi 2, idx = 3
-            talvi 2, kesä 0 -> talvi 2, idx = 3
-            talvi 2, kesä 1 -> talvi 2, idx = 3
- 
-            talvi 0, kesä 2 -> kesä 2, idx = 2
-            talvi 1, kesä 2 -> kesä 2, idx = 2
- 
-            0, 0 -> kesä 0
-            0, 1 -> 1
-            */
+                //console.debug(idx)
+                //console.debug(idx2)
+                //console.debug(harvDynamicState)
 
-            if (idx == -100 || idx2 !== idx) {
-                idx = idx2;
+                //console.debug(latlon)
+                //console.debug(idx2)
 
-                const georaster = georastercache;
-                const { noDataValue } = georaster;
+                /*
+                Logic:
+                talvi 2, kesä 2 -> talvi 2, idx = 3
+                talvi 2, kesä 0 -> talvi 2, idx = 3
+                talvi 2, kesä 1 -> talvi 2, idx = 3
+     
+                talvi 0, kesä 2 -> kesä 2, idx = 2
+                talvi 1, kesä 2 -> kesä 2, idx = 2
+     
+                0, 0 -> kesä 0
+                0, 1 -> 1
+                */
 
-                if (idx == 0) { var colorMap = colorMapSummer0; }
-                else if (idx == 2) { var colorMap = colorMapSummer2; }
-                else if (idx == 3) { var colorMap = colorMapWinter2; }
-                else { var colorMap = colorMap1; };
+                if (idx == -100 || idx2 !== idx) {
+                    idx = idx2;
 
-                var pixelValuesToColorFn = values => {
-                    if (values.some(value => value === noDataValue)) {
-                        return 'rgba(0,0,0,0.0)';
-                    } else {
-                        const [r] = values;
-                        if (r < 7) {
-                            // return `rgba(${colorMap[r][0]},${colorMap[r][1]},${colorMap[r][2]},.7)`;
-                            return `rgba(${colorMap[r][0]},${colorMap[r][1]},${colorMap[r][2]},${opacity / 100})`;
-                        } else {
+                    const georaster = georastercache;
+                    const { noDataValue } = georaster;
+
+                    if (idx == 0) { var colorMap = colorMapSummer0; }
+                    else if (idx == 2) { var colorMap = colorMapSummer2; }
+                    else if (idx == 3) { var colorMap = colorMapWinter2; }
+                    else { var colorMap = colorMap1; };
+
+                    var pixelValuesToColorFn = values => {
+                        if (values.some(value => value === noDataValue)) {
                             return 'rgba(0,0,0,0.0)';
+                        } else {
+                            const [r] = values;
+                            if (r < 7) {
+                                // return `rgba(${colorMap[r][0]},${colorMap[r][1]},${colorMap[r][2]},.7)`;
+                                return `rgba(${colorMap[r][0]},${colorMap[r][1]},${colorMap[r][2]},${opacity / 100})`;
+                            } else {
+                                return 'rgba(0,0,0,0.0)';
+                            }
                         }
-                    }
+                    };
+                    const resolution = 64;
+                    if (map.hasLayer(harvLayer)) { map.removeLayer(harvLayer); }
+                    harvLayer = new GeoRasterLayer({
+                        minZoom: 13,
+                        georaster, pixelValuesToColorFn, resolution,
+                        zIndex: 10,
+                        debugLevel: 0,
+                    }).addTo(map);
                 };
-                const resolution = 64;
-                if (map.hasLayer(harvLayer)) { map.removeLayer(harvLayer); }
-                harvLayer = new GeoRasterLayer({
-                    minZoom: 13,
-                    georaster, pixelValuesToColorFn, resolution,
-                    zIndex: 10,
-                    debugLevel: 0,
-                }).addTo(map);
-            };
+            });
         });
     });
 };

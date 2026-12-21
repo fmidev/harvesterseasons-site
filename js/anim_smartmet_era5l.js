@@ -98,7 +98,7 @@ var dateString_smartmet = smartmetYear.toString() + smartmetMonth + smartmetDay 
 
 
 let swiDate, swiEndDate;
-let edteDate, edteDate2, edteStartDate, edteEndDate;
+// let edteDate, edteDate2, edteStartDate, edteEndDate;
 let ecensStartDate, ecensEndDate;
 let ecxensStartDate, ecxensEndDate;
 
@@ -106,11 +106,11 @@ let ecxensStartDate, ecxensEndDate;
 let swiEndDay = now.getUTCDate() - 4;
 swiEndDate = new Date(Date.UTC(startYear, startMonth-1, swiEndDay));
 
-let edteStartDay = now.getUTCDate() - 1;
-edteEndDate = new Date(Date.UTC(startYear, startMonth-1, edteStartDay));
+// let edteStartDay = now.getUTCDate() - 1;
+// edteEndDate = new Date(Date.UTC(startYear, startMonth-1, edteStartDay));
 
-let edteEndDay = now.getUTCDate() + 2;
-edteEndDate = new Date(Date.UTC(startYear, startMonth-1, edteEndDay));
+// let edteEndDay = now.getUTCDate() + 2;
+// edteEndDate = new Date(Date.UTC(startYear, startMonth-1, edteEndDay));
 
 // console.debug(swiEndDate)
 
@@ -155,34 +155,34 @@ $.get('https://desm.harvesterseasons.com/wms?&service=WMS&request=GetCapabilitie
 
     // console.debug(swiEndDate)
 
-    let edteDateList;
-    for (i = 0; i < layerlist.length; i++) {
-        if (layerlist[i].childNodes[1].firstChild.nodeValue === 'harvester:edte') {
-            // console.debug(layerlist[i].childNodes)
-            // console.debug(layerlist[i].childNodes[1].firstChild.nodeValue)
-            // console.debug(layerlist[i].childNodes[37].firstChild)
-            // console.debug(layerlist[i].childNodes[37].firstChild.nodeValue)
-            edteDateList = layerlist[i].childNodes[37].firstChild.nodeValue.split(",");
-            break;
-        }
-    }
+    // let edteDateList;
+    // for (i = 0; i < layerlist.length; i++) {
+    //     if (layerlist[i].childNodes[1].firstChild.nodeValue === 'harvester:edte') {
+    //         // console.debug(layerlist[i].childNodes)
+    //         // console.debug(layerlist[i].childNodes[1].firstChild.nodeValue)
+    //         // console.debug(layerlist[i].childNodes[37].firstChild)
+    //         // console.debug(layerlist[i].childNodes[37].firstChild.nodeValue)
+    //         edteDateList = layerlist[i].childNodes[37].firstChild.nodeValue.split(",");
+    //         break;
+    //     }
+    // }
 
-    edteDate = new Date(edteDateList[0]);
+    // edteDate = new Date(edteDateList[0]);
 
-    // console.debug(edteDateList[0])
-    // console.debug(edteDate)
+    // // console.debug(edteDateList[0])
+    // // console.debug(edteDate)
 
-    // edteDate2 = new Date(edteDateList[edteDateList.length-1]);
-    edteDate2 = new Date(edteDateList[edteDateList.length-2]);
+    // // edteDate2 = new Date(edteDateList[edteDateList.length-1]);
+    // edteDate2 = new Date(edteDateList[edteDateList.length-2]);
 
-    // console.debug(edteDateList[edteDateList.length-1])
-    // console.debug(edteDate2)
+    // // console.debug(edteDateList[edteDateList.length-1])
+    // // console.debug(edteDate2)
 
-    edteStartDate = new Date(Date.UTC(edteDate.getUTCFullYear(), edteDate.getUTCMonth(), edteDate.getUTCDate()));
-    edteEndDate = new Date(Date.UTC(edteDate2.getUTCFullYear(), edteDate2.getUTCMonth(), edteDate2.getUTCDate()));
+    // edteStartDate = new Date(Date.UTC(edteDate.getUTCFullYear(), edteDate.getUTCMonth(), edteDate.getUTCDate()));
+    // edteEndDate = new Date(Date.UTC(edteDate2.getUTCFullYear(), edteDate2.getUTCMonth(), edteDate2.getUTCDate()));
 
-    // console.debug(edteStartDate)
-    // console.debug(edteEndDate)
+    // // console.debug(edteStartDate)
+    // // console.debug(edteEndDate)
 
     // NDVI layer enabled
     lcontrol._overlaysList.children[6].control.disabled = false;
@@ -639,9 +639,9 @@ const param_utctime="utctime";
 
 // const param_ecxsf_swi2="HARVIDX{0.55;SWI2-0TO1:ECXSF:5062:1:0:0:0-50}";
 // const param_ecxsf_swi2="HARVIDX{0.69;SWI2-0TO1:ECXSF:5062:1:0:0:0-50}";
-const param_ecxsf_swi2="HARVIDX{0.69;SWI2-0TO1:ECXSF:5062:1:0:3:1-50;SWI2-0TO1:ECXSF:5062:1:0:1:0}";
+const param_ecxsf_swi2="HARVIDX{0.69;SWI2-0TO1:ECXSF:5123:1:0:3:1-50;SWI2-0TO1:ECXSF:5123:1:0:1:0}";
 
-const param_ecxens_swi2="HARVIDX{0.69;SWI2-0TO1:ECXENS:5072:1:0:3:1-50;SWI2-0TO1:ECXENS:5072:1:0:1:0}";
+const param_ecxens_swi2="HARVIDX{0.69;SWI2-0TO1:ECXENS:5086:1:0:3:1-50;SWI2-0TO1:ECXENS:5086:1:0:1:0}";
 
 const param_ecbsf_tsoil="HARVIDX{273;TSOIL-K:ECBSF:::7:3:1-50;TSOIL-K:ECBSF:::7:1:0}";
 
@@ -687,16 +687,18 @@ var perturbations = 50;
 // for (i = 1; i <= perturbations; i = i + 1) {
 //     SWensemblelist[i] = "SWI2-0TO1:ECXSF:5062:1:0:0:" + i;
 // }
-var SWensemblelist = ["SWI2-0TO1:ECXSF:5062:1:0:1:0"];
-var SWensemblelist_ecxens = ["SWI2-0TO1:ECXENS:5072:1:0:1:0"];
+var SWensemblelist = ["SWI2-0TO1:ECXSF:5123:1:0:1:0"];
+// var SWensemblelist_ecxens = ["SWI2-0TO1:ECXENS:5072:1:0:1:0"];
+var SWensemblelist_ecxens = [];
 
 var TGKensemblelist = ["K2C{TSOIL-K:ECBSF:::7:1:0}"];
 var TGKensemblelist_ecens = ["K2C{TSOIL-K:ECENS::::1:0}"];
 
 
 for (i = 1; i <= perturbations; i = i + 1) {
-    SWensemblelist[i] = "SWI2-0TO1:ECXSF:5062:1:0:3:" + i;
-    SWensemblelist_ecxens[i] = "SWI2-0TO1:ECXENS:5072:1:0:3:" + i;
+    SWensemblelist[i] = "SWI2-0TO1:ECXSF:5123:1:0:3:" + i;
+    // SWensemblelist_ecxens[i] = "SWI2-0TO1:ECXENS:5072:1:0:3:" + i;
+    SWensemblelist_ecxens[i] = "SWI2-0TO1:ECXENS:5086:1:0:3:" + i;
 
     TGKensemblelist[i] = "K2C{TSOIL-K:ECBSF:::7:3:" + i + "}";
     TGKensemblelist_ecens[i] = "K2C{TSOIL-K:ECENS::::3:" + i + "}";
@@ -800,6 +802,7 @@ var opacity = slider.value;
 // }
 
 var smartWMS = 'https://desm.harvesterseasons.com/wms?';
+var smartWMSecxens = 'https://sm.cryo-scope.eu/wms?';
 
 var temperatureLayerOptions = {
     // crs: L.CRS.EPSG4326,
@@ -890,6 +893,7 @@ var soilwetnessTimeLayer2 = L.timeDimension.layer.wms(soilwetnessLayer2, {cache:
 // var soilwetnessLayer3 = L.tileLayer.wms(smartWMS, soilwetnessLayerOptions3);
 // var soilwetnessTimeLayer3 = L.timeDimension.layer.wms(soilwetnessLayer3, {cache: 10});
 
+
 var soilwetnessLayerOptions3 = {
     // crs: L.CRS.EPSG4326,
     version: '1.3.0',
@@ -902,7 +906,7 @@ var soilwetnessLayerOptions3 = {
     // maxZoom: 9,
     zIndex: 20,
 };
-var soilwetnessLayer3 = L.tileLayer.wms(smartWMS, soilwetnessLayerOptions3);
+var soilwetnessLayer3 = L.tileLayer.wms(smartWMSecxens, soilwetnessLayerOptions3);
 var soilwetnessTimeLayer3 = L.timeDimension.layer.wms(soilwetnessLayer3, {cache: 100});
 
 
@@ -2174,20 +2178,27 @@ var dyGraphBOptions = {
 //     labelstxt[label[i+1]]= { fillGraph: false };
 //     SWensemble += ",SWI2-0TO1:ECXSF:5062:1:0:0:" + i;
 // }
-var SWensemble = "SWI2-0TO1:ECXSF:5062:1:0:1:0";
-var SWensemble_ecxens = "SWI2-0TO1:ECXENS:5072:1:0:1:0";
+var SWensemble = "SWI2-0TO1:ECXSF:5123:1:0:1:0";
+// var SWensemble_ecxens = "SWI2-0TO1:ECXENS:5072:1:0:1:0";
 
 var label = ["date", "SWI-0"];
 var labelstxt = {'SWI-0': { fillGraph: false }};
 for (i = 1; i <= perturbations; i = i + 1) {
     label[i+1] = 'SWI-' + i ;
     labelstxt[label[i+1]]= { fillGraph: false };
-    SWensemble += ",SWI2-0TO1:ECXSF:5062:1:0:3:" + i;
-    SWensemble_ecxens += ",SWI2-0TO1:ECXENS:5072:1:0:3:" + i;
+    SWensemble += ",SWI2-0TO1:ECXSF:5123:1:0:3:" + i;
+    // SWensemble_ecxens += ",SWI2-0TO1:ECXENS:5072:1:0:3:" + i;
 }
 
 label[perturbations+2] = 'SWI2';
 labelstxt[label[perturbations+2]]= { fillGraph: false, strokeWidth: 3, color: 'blue' };
+
+var SWensemble_ecxens = "SWI2-0TO1:ECXENS:5086:1:0:3:1";
+for (i = 2; i <= perturbations; i = i + 1) {
+    SWensemble_ecxens += ",SWI2-0TO1:ECXENS:5086:1:0:3:" + i;
+}
+
+
 
 // label[perturbations+2] = 'SW-FMI';
 // label[perturbations+3] = 'SWI-EDTE';
